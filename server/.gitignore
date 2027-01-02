@@ -1,0 +1,7 @@
+.build-state.json
+node_modules/
+.env
+data/
+serviceAccount*.json
+*firebase-adminsdk*.json
+update-key.pem

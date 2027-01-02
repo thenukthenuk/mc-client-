@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solace - Create Account</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ background:#050505;color:#fff;
+ font-family:Inter,Arial,sans-serif;padding:20px
+}
+.container{width:100%;max-width:400px}
+.brand{text-align:center;font-weight:800;letter-spacing:3px;
+ font-size:19px;margin-bottom:30px}
+.card{background:#101010;border:1px solid #292929;
+ border-radius:15px;padding:30px}
+.tag{text-align:center;color:#888;font-size:10px;
+ letter-spacing:2px}
+h1{text-align:center;font-size:24px;margin:13px 0 8px}
+.subtitle{text-align:center;color:#888;font-size:12px;
+ margin-bottom:27px}
+.progress{display:flex;gap:6px;margin-bottom:25px}
+.progress span{height:3px;background:#292929;flex:1}
+.progress span.active{background:white}
+.step{display:none}
+.step.active{display:block}
+.step-label{font-size:10px;color:#888;margin-bottom:15px}
+label{display:block;font-size:11px;margin:15px 0 7px}
+input{
+ width:100%;padding:13px;background:#080808;
+ border:1px solid #333;border-radius:8px;
+ color:white;outline:none;font-size:12px
+}
+input:focus{border-color:#aaa}
+button{
+ width:100%;padding:13px;margin-top:20px;
+ background:white;color:black;border:0;
+ border-radius:8px;font-weight:750;cursor:pointer;
+ font-size:11px
+}
+button:hover{background:#ddd}
+button.secondary{
+ background:transparent;color:#ccc;
+ border:1px solid #333;margin-top:9px
+}
+.error{display:none;color:#ff7777;font-size:11px;
+ margin-top:13px;line-height:1.5}
+.error.show{display:block}
+.footer{text-align:center;color:#555;font-size:9px;
+ margin-top:20px;letter-spacing:1px}
+body{background:radial-gradient(900px 500px at 50% -10%,#2a1d5c 0,#0b0918 45%,#050505 100%)}
+.card{background:rgba(16,14,28,.85);border-color:#2d2850;box-shadow:0 30px 80px rgba(70,50,170,.25)}
+.progress span{border-radius:3px;transition:.3s}.progress span.active{background:linear-gradient(90deg,#7b5ce6,#4a6bff)}
+button{background:linear-gradient(90deg,#6c4de0,#2b4bff);color:#fff;transition:.2s}button:hover{background:#4a56ff;transform:translateY(-1px)}
+.step.active{animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="brand">S O L A C E</div>
+
+ <div class="card">
+  <div class="tag">SOLACE CLIENT ACCOUNT</div>
+  <h1>Create account</h1>
+  <p class="subtitle" id="subtitle">Enter your email to get started.</p>
+
+  <div class="progress">
+   <span class="active" id="p1"></span>
+   <span id="p2"></span>
+   <span id="p3"></span>
+  </div>
+
+  <form id="signup" novalidate>
+
+   <!-- STEP 1 -->
+   <div class="step active" id="step1">
+    <div class="step-label">STEP 01 / EMAIL</div>
+    <label>Email address</label>
+    <input id="email" type="email"
+     placeholder="you@example.com" autocomplete="email">
+    <button type="button" data-go="email">Continue</button>
+   </div>
+
+   <!-- STEP 2 -->
+   <div class="step" id="step2">
+    <div class="step-label">STEP 02 / SECURITY</div>
+
+    <label>Password</label>
+    <input id="password" type="password"
+     placeholder="Create a password" minlength="8">
+
+    <label>Confirm password</label>
+    <input id="confirm" type="password"
+     placeholder="Confirm your password">
+
+    <button type="button" data-go="password">Continue</button>
+    <button type="button" class="secondary" data-go="1">Back</button>
+   </div>
+
+   <!-- STEP 3 -->
+   <div class="step" id="step3">
+    <div class="step-label">STEP 03 / USERNAME</div>
+
+    <label>Minecraft username</label>
+    <input id="username" type="text"
+     placeholder="Choose your username"
+     minlength="3" maxlength="16">
+
+    <button type="submit">Create account</button>
+    <button type="button" class="secondary" data-go="2">Back</button>
+   </div>
+
+   <!-- SUCCESS -->
+   <div class="step" id="step4">
+    <h1>Profile ready</h1>
+    <p class="subtitle">Open Solace Client and sign in with your username and password.</p>
+    <div id="result" style="font-size:12px;color:#aaa;line-height:2"></div>
+    
+    <button type="button" data-go="done">Create another</button>
+   </div>
+
+   <div class="error" id="error"></div>
+  </form>
+ </div>
+
+ <div class="footer">SOLACE CLIENT · OFFLINE ACCOUNT</div>
+</div>
+
+<script src="/web/signup.js"></script>
+</body>
+</html>

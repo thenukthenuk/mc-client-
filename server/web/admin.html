@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solace — Admin</title>
+<style>
+:root{--bg:#050505;--surface:#0d0d0d;--surface2:#121212;--line:#242424;--text:#f5f5f5;--muted:#858585;--soft:#bdbdbd;--radius:13px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+.shell{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}
+.sidebar{background:#080808;border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}
+.brand-mark{width:35px;height:35px;border:1px solid #555;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:17px}
+.brand-name{font-size:14px;font-weight:750;letter-spacing:1.5px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1.7px;margin-top:4px}
+.nav-title{font-size:9px;color:#666;letter-spacing:1.7px;font-weight:700;padding:9px 11px 8px}
+.nav{display:grid;gap:5px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#aaa;text-align:left;font-size:12px;cursor:pointer;transition:.18s}
+.nav button:hover{background:#141414;color:#fff}
+.nav button.active{background:#191919;border-color:#303030;color:#fff}
+.nav-icon{width:18px;text-align:center;color:#ddd;font-size:14px}
+.sidebar-bottom{margin-top:auto;padding:14px 11px 0;color:#656565;font-size:10px;line-height:1.6}
+.main{width:min(1180px,100%);margin:0 auto;padding:34px 38px 50px}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:28px}
+.kicker{font-size:9px;color:#888;letter-spacing:2px;font-weight:750}
+h1{font-size:26px;letter-spacing:-.8px;margin:8px 0 6px;font-weight:700}
+.subtitle{font-size:12px;color:var(--muted)}
+.profile{display:flex;align-items:center;gap:9px;color:#aaa;font-size:11px}
+.profile-icon{width:31px;height:31px;border:1px solid #333;background:#151515;border-radius:50%;display:grid;place-items:center;color:white;font-weight:700}
+.page{display:none}.page.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}
+.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.stat{padding:17px 18px}
+.stat-label{font-size:11px;color:#999}
+.stat-value{font-size:24px;font-weight:700;margin-top:11px}
+.stat-note{font-size:10px;color:#666;margin-top:5px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.section-heading h2{font-size:14px;margin:0}
+.section-heading p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.panel{padding:20px;margin-bottom:15px}
+.panel-title{font-size:13px;font-weight:700;margin:0}
+.panel-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.field{margin-top:15px;min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:10px;color:#c5c5c5;font-weight:650;margin-bottom:7px}
+input,select,textarea{display:block;width:100%;background:#080808;border:1px solid #303030;color:#f4f4f4;border-radius:8px;padding:11px 12px;font-size:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#777}
+input::placeholder,textarea::placeholder{color:#5f5f5f}
+textarea{min-height:75px;resize:vertical}
+.filebox{border:1px dashed #414141;border-radius:9px;padding:14px;background:#090909}
+.filebox p{font-size:10px;color:#777;margin:0 0 9px}
+.filebox input{border:0;padding:0;background:transparent}
+.actions{display:flex;gap:8px;margin-top:17px}
+.btn{border:1px solid #eee;background:#f2f2f2;color:#080808;padding:10px 15px;border-radius:8px;font-size:10px;font-weight:750;cursor:pointer}
+.btn:hover{background:#d8d8d8}
+.btn.ghost{background:transparent;color:#ddd;border-color:#333}
+.btn.ghost:hover{background:#191919}
+.btn:focus-visible,.nav button:focus-visible{outline:2px solid white;outline-offset:3px}
+.empty{border:1px dashed #303030;border-radius:9px;padding:28px 15px;text-align:center;color:#777;font-size:11px}
+.empty strong{display:block;color:#ddd;font-size:12px;margin-bottom:5px}
+.info{font-size:10px;color:#777;line-height:1.6;margin-top:14px}
+.badge{display:inline-block;border:1px solid #333;border-radius:5px;padding:5px 7px;color:#aaa;font-size:9px;letter-spacing:.7px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.footer{text-align:center;color:#555;font-size:9px;padding-top:20px;letter-spacing:1px}
+@media(max-width:760px){.shell{grid-template-columns:65px minmax(0,1fr)}.sidebar{padding:18px 7px}.brand{padding:0 7px 25px}.brand-copy,.nav-title,.nav-text,.sidebar-bottom{display:none}.nav button{justify-content:center;padding:12px 5px}.nav-icon{width:auto}.main{padding:24px 16px 35px}}
+@media(max-width:560px){.header{flex-wrap:wrap}.stats,.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.profile span{display:none}.header{margin-bottom:22px}h1{font-size:23px}}
+body{background:radial-gradient(1000px 500px at 70% -10%,#1d1545 0,#07060d 50%,#050505 100%)}
+.sidebar{background:rgba(8,7,14,.8)}.stat,.panel{background:rgba(15,13,25,.85);border-color:#282343}
+.btn{background:linear-gradient(90deg,#6c4de0,#2b4bff);border-color:transparent;color:#fff}.btn:hover{background:#4a56ff}
+#key{width:170px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #222;text-align:left;color:#ddd}
+#message{margin:0 0 16px}
+.row.edit{flex-wrap:wrap;justify-content:flex-start}.row.edit input{width:auto;flex:1;min-width:110px}.row.edit .price{flex:0 0 90px;min-width:0}.row.edit .kind{width:110px;color:#888;font-size:10px}.row.edit .check{display:flex;align-items:center;gap:4px;margin:0}.row.edit .check input{flex:none;min-width:0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:grid;place-items:center;z-index:10}#modal[hidden]{display:none}
+.modal-card{background:#0f0d19;border:1px solid #282343;border-radius:14px;padding:20px;max-width:400px;width:92vw}
+#modal-canvas{display:block;width:100%;height:auto;background:#1b1830;border-radius:10px;margin-top:12px;cursor:grab;touch-action:none}
+.thumb{width:66px;height:88px;background:#1b1830;border-radius:8px;flex:none}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div class="brand-copy"><div class="brand-name">SOLACE</div><div class="brand-sub">ADMIN CONSOLE</div></div></div>
+  <div class="nav-title">MENU</div>
+  <nav class="nav" aria-label="Admin sections">
+    <button class="active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-text">Dashboard</span></button>
+    <button data-page="cosmetics"><span class="nav-icon">✧</span><span class="nav-text">Cosmetics</span></button>
+    <button data-page="updates"><span class="nav-icon">⇧</span><span class="nav-text">Client updates</span></button>
+    <button data-page="history"><span class="nav-icon">◷</span><span class="nav-text">Upload history</span></button>
+  </nav>
+  <div class="sidebar-bottom">SOLACE CLIENT<br>Server administration</div>
+</aside>
+
+<main class="main">
+  <header class="header">
+    <div><div class="kicker">SOLACE / MANAGEMENT</div><h1 id="page-title">Dashboard</h1><div class="subtitle" id="page-subtitle">A simple overview of your client content.</div></div>
+    <div class="profile"><input id="key" type="password" placeholder="Admin key" aria-label="Admin key"><button class="btn" id="connect" type="button">Connect</button></div>
+  </header>
+
+  <div class="info" id="message" role="status">Enter your admin key and press Connect.</div>
+  <section class="page active" id="dashboard">
+    <div class="stats">
+      <div class="stat"><div class="stat-label">Total cosmetics</div><div class="stat-value" id="count-cosmetics">—</div><div class="stat-note">Live from this server</div></div>
+      <div class="stat"><div class="stat-label">Client releases</div><div class="stat-value" id="count-releases">—</div><div class="stat-note">Live from this server</div></div>
+      <div class="stat"><div class="stat-label">Recent uploads</div><div class="stat-value" id="count-history">—</div><div class="stat-note">Live from this server</div></div>
+    </div>
+    <div class="section-heading"><div><h2>Workspace</h2><p>Choose a section to manage your Solace client content.</p></div></div>
+    <div class="two-col">
+      <div class="panel"><div class="panel-title">Cosmetics</div><div class="panel-sub">Add cosmetic details and choose a model or texture file.</div><div class="actions"><button class="btn" data-open="cosmetics">Manage cosmetics</button></div></div>
+      <div class="panel"><div class="panel-title">Client updates</div><div class="panel-sub">Prepare a release for Windows, Linux or macOS.</div><div class="actions"><button class="btn" data-open="updates">Manage updates</button></div></div>
+    </div>
+    
+  </section>
+
+  <section class="page" id="cosmetics">
+    <div class="section-heading"><div><h2>Cosmetic manager</h2><p>Create a cosmetic entry and select its asset file.</p></div><span class="badge">COSMETICS</span></div>
+    <div class="panel">
+      <div class="panel-title">New cosmetic</div><div class="panel-sub">Enter the cosmetic information below.</div>
+      <form id="cos-form">
+        <div class="form-grid">
+          <div class="field"><label for="cos-name">Cosmetic name</label><input id="cos-name" placeholder="e.g. Nebula Cape"></div>
+          <div class="field"><label for="cos-id">Cosmetic ID</label><input id="cos-id" placeholder="e.g. nebula-cape"></div>
+          <div class="field"><label for="cos-type">Category</label><select id="cos-type"><option value="capes">Cape</option><option value="wings">Wings</option><option value="hats">Hat</option><option value="emotes">Emote</option><option value="backpacks">Backpack</option><option value="glasses">Glasses</option><option value="boots">Boots</option><option value="tails">Tail</option><option value="shoulders">Shoulder</option></select></div>
+          <div class="field"><label for="cos-access">Who gets it</label><select id="cos-access"><option value="paid">Bought in the store</option><option value="free">Everyone (free)</option><option value="plus">Plus and ++</option><option value="plusplus">++ only</option></select></div>
+          <div class="field full"><label for="cos-price">Price shown in the store</label><input id="cos-price" placeholder="e.g. $2.99"></div>
+          <div class="field"><label for="cos-texture">Picture (capes: any PNG; stack frames downward to animate)</label><input id="cos-texture" type="file" accept=".png"></div>
+          <div class="field"><label for="cos-model">model.json (not for capes or emotes)</label><input id="cos-model" type="file" accept=".json"></div>
+          <div class="field full"><label for="cos-animation">animation.json (required for emotes)</label><input id="cos-animation" type="file" accept=".json"></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Preview</button><button class="btn ghost" type="reset">Clear form</button></div>
+      </form>
+    </div>
+    <div class="panel"><div class="section-heading"><div><h2>Cosmetic library</h2><p>Added cosmetics will appear here once storage is connected.</p></div></div><div id="cos-list" class="empty">Connect to see cosmetics.</div></div>
+  </section>
+
+  <section class="page" id="updates">
+    <div class="section-heading"><div><h2>Client update manager</h2><p>Prepare a client release for a selected operating system.</p></div><span class="badge">CLIENT RELEASE</span></div>
+    <div class="panel">
+      <div class="panel-title">New client update</div><div class="panel-sub">Select the target platform and attach its release file.</div>
+      <form id="rel-form">
+        <div class="form-grid">
+          <div class="field"><label for="os">Operating system</label><select id="os"><option value="windows">Windows</option><option value="linux">Linux</option><option value="macos">macOS</option></select></div>
+          <div class="field"><label for="client-version">Client version</label><input id="client-version" placeholder="e.g. 1.2.0"></div>
+          <div class="field full"><label for="arch">Processor</label><select id="arch"><option value="x86_64">64-bit Intel/AMD (normal PCs)</option><option value="aarch64">ARM64</option></select></div>
+          <div class="field full"><label for="update-notes">Update notes</label><textarea id="update-notes" placeholder="Describe fixes, improvements and new features..."></textarea></div>
+          <div class="field full"><label for="update-file">Client update file</label><div class="filebox"><p>Windows: the -setup.exe. Linux: the AppImage. The version must match the build.</p><input id="update-file" type="file" accept=".exe,.AppImage,.dmg"></div></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Publish update</button><button class="btn ghost" type="reset">Clear form</button></div>
+      </form>
+    </div>
+    <div class="panel"><div class="section-heading"><div><h2>Release list</h2><p>Prepared releases will appear here once storage is connected.</p></div></div><div id="rel-list" class="empty">Connect to see releases.</div></div>
+  </section>
+
+  <section class="page" id="history">
+    <div class="section-heading"><div><h2>Upload history</h2><p>Review previously added cosmetic assets and client builds.</p></div><span class="badge">ACTIVITY</span></div>
+    <div class="panel"><div id="history-list" class="empty">Connect to see activity.</div></div>
+  </section>
+  <div class="footer">SOLACE CLIENT · ADMIN CONSOLE</div>
+</main>
+</div>
+<div id="modal" hidden><div class="modal-card"><div class="panel-title" id="modal-title">Preview</div><div class="panel-sub">Check it on a player before players can see it. Drag to turn.</div><canvas id="modal-canvas" width="360" height="480"></canvas><div class="actions"><button class="btn" id="confirm" type="button">Confirm and publish</button><button class="btn ghost" id="edit" type="button">Edit</button></div></div></div>
+<script src="/web/preview.js"></script>
+<script src="/web/admin.js"></script>
+</body>
+</html>

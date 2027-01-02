@@ -1,0 +1,1 @@
+{"format_version": "1.8.0", "animations": {"cheer": {"loop": true, "animation_length": 1.0, "bones": {"rightArm": {"rotation": {"0": [0, 0, 150], "0.5": [0, 0, 175], "1.0": [0, 0, 150]}}, "leftArm": {"rotation": {"0": [0, 0, -150], "0.5": [0, 0, -175], "1.0": [0, 0, -150]}}, "head": {"rotation": {"0": [-10, 0, 0], "0.5": [-20, 0, 0], "1.0": [-10, 0, 0]}}}}}}
